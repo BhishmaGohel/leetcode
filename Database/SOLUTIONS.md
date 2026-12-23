@@ -136,7 +136,7 @@ ORDER BY s.score DESC;
 
 ## Hard
 
-185. Department Top Three Salaries
+185. Department Top Three Salaries: [link](https://leetcode.com/problems/department-top-three-salaries/)
 ```mysql
 -- # Write your MySQL query statement below
 
