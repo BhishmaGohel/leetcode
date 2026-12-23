@@ -135,3 +135,42 @@ ORDER BY s.score DESC;
 ```
 
 ## Hard
+
+185. Department Top Three Salaries
+```mysql
+-- # Write your MySQL query statement below
+
+#v1
+-- WITH ranked_employee AS (
+--     SELECT e.name AS 'Employee',
+--         e.salary AS 'Salary',
+--         d.name AS 'Department',
+--     DENSE_RANK() OVER (PARTITION BY d.id ORDER BY e.salary DESC) AS rnk
+--     FROM Employee e
+--     JOIN Department d
+--     ON e.departmentId = d.id
+-- )
+-- SELECT Department,
+--     Employee,
+--     Salary
+-- FROM ranked_employee
+-- WHERE rnk <= 3
+-- ORDER BY 'Department'
+
+#v2 - Removed natural join to left join as we need all possible employee also not assigned to org
+WITH ranked_employee AS (
+    SELECT e.name AS 'Employee',
+        e.salary AS 'Salary',
+        d.name AS 'Department',
+    DENSE_RANK() OVER (PARTITION BY d.id ORDER BY e.salary DESC) AS rnk
+    FROM Employee e
+    LEFT JOIN Department d
+    ON e.departmentId = d.id
+)
+SELECT Department,
+    Employee,
+    Salary
+FROM ranked_employee
+WHERE rnk <= 3
+ORDER BY 'Department'
+```

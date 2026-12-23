@@ -10,6 +10,7 @@
 - LIMIT N -> Limits N number of row to output
 - OFFSET N -> Skips first N number of row to output
 - To use reserve key words in as part use `` like `rank`
+- EXPLAIN ANALYZE : To debug and understand behaviour of query
 
 ## OPERATIONS
 
