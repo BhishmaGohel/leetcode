@@ -63,5 +63,56 @@ SELECT (
 ) as SecondHighestSalary
 ```
 
+177. Nth Highest Salary: [link](https://leetcode.com/problems/nth-highest-salary/)
+```mysql
+# offset is starts with 0 for row 1 and limit gives number of rows to fetch
+
+#v1
+-- CREATE FUNCTION getNthHighestSalary(N INT) RETURNS INT
+-- BEGIN
+--     DECLARE oset INT; 
+--     SET oset = N - 1;
+--     RETURN (
+--         # Write your MySQL query statement below
+--         SELECT DISTINCT salary
+--         FROM Employee
+--         ORDER BY salary DESC
+--         LIMIT 1 OFFSET oset;
+--     );
+-- END
+
+#v2
+-- For v1 Used extra storage
+-- CREATE FUNCTION getNthHighestSalary(N INT) RETURNS INT
+-- BEGIN
+--     SET N = N-1;
+--     RETURN (
+--         # Write your MySQL query statement below
+--         SELECT DISTINCT salary
+--         FROM Employee
+--         ORDER BY salary DESC
+--         LIMIT 1 OFFSET N;
+--     );
+-- END
+
+#v3
+-- For better post calculation or if want first n salary
+CREATE FUNCTION getNthHighestSalary(N INT) RETURNS INT
+BEGIN
+    RETURN (
+        # Write your MySQL query statement below
+        WITH ranked_salaries AS (
+            # add all cloumn require in post calculations here in select
+            SELECT salary,
+            DENSE_RANK() OVER (ORDER BY salary DESC) as rnk
+            FROM Employee
+        )
+        # Remove distinct if want all the raw ranked N
+        SELECT DISTINCT salary
+        FROM ranked_salaries
+        WHERE rnk = N
+    );
+END
+```
 
 ## Hard
