@@ -115,4 +115,23 @@ BEGIN
 END
 ```
 
+178. Rank Scores: [link](https://leetcode.com/problems/rank-scores/)
+```mysql
+# Write your MySQL query statement below
+#V1 - Optimized, using dense_rank()
+-- SELECT score,
+-- DENSE_RANK() OVER (ORDER BY score DESC) AS `rank`
+-- FROM Scores
+
+#V2 - Using subquery
+SELECT s.score,
+    (
+        SELECT COUNT(DISTINCT c.score) + 1
+        FROM Scores c
+        WHERE c.score > s.score
+    ) AS `rank`
+FROM Scores s
+ORDER BY s.score DESC;
+```
+
 ## Hard

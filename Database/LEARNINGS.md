@@ -9,6 +9,7 @@
 - Always use SELF JOIN when we have to compare same column of single table to find result
 - LIMIT N -> Limits N number of row to output
 - OFFSET N -> Skips first N number of row to output
+- To use reserve key words in as part use `` like `rank`
 
 ## OPERATIONS
 
@@ -24,7 +25,7 @@
     - Time Complexity: O(nlogn)
     - Space Complexity: O(n) cause desc sorting require 
 
-- DENSE_RANK OVER (ORDER BY <column> <DESC/ASC>) as <rank_column_name>
+- DENSE_RANK() OVER (ORDER BY <column> <DESC/ASC>) as <rank_column_name>
     - Time Complexity: O(nlogn)
     - Space Complexity: O(n)
 
